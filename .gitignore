@@ -1,0 +1,10 @@
+/*
+!/.gitignore
+!/README.md
+!/Switch.ico
+!/Preview/
+/Preview/*
+!/Preview/Switcher.cs
+!/Preview/Budget.cs
+!/Preview/Display.cs
+!/Preview/app.manifest
