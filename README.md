@@ -2,7 +2,7 @@
 
 **Windows 上的 Codex 登录切换与本地预算提醒工具** · 中文界面 · 非官方项目
 
-[English](README.en.md) · [下载源代码](https://github.com/fffiveyou/CodexSwitch/archive/refs/heads/main.zip)
+[下载 Windows 免安装版](https://github.com/fffiveyou/CodexSwitch/releases/download/v1.0.0/CodexSwitch.exe) · [v1.0.0 发布说明](https://github.com/fffiveyou/CodexSwitch/releases/tag/v1.0.0) · [English](README.en.md) · [下载源代码](https://github.com/fffiveyou/CodexSwitch/archive/refs/heads/main.zip)
 
 在 ChatGPT 订阅和 API Key 登录之间切换。使用 API 时，可根据本机会话日志估算支出，并在达到预设条件时提醒你、尝试暂停本机 Codex 进程。
 
@@ -15,15 +15,16 @@
 ## 下载与运行
 
 1. 准备 64 位 Windows、.NET Framework 4.x 和已安装的 Codex。需要使用文件式登录的默认 OpenAI 服务。自定义服务地址、强制登录策略和其他凭据存储方式不在支持范围内。
-2. 点击 **Code → Download ZIP**，解压后打开包含 `README.md` 和 `Switch.ico` 的文件夹。当前仅提供源码，没有已发布的 EXE。
-3. 在该文件夹打开 PowerShell，执行以下命令。构建不需要 API Key 或第三方依赖。
+2. 下载 [CodexSwitch.exe](https://github.com/fffiveyou/CodexSwitch/releases/download/v1.0.0/CodexSwitch.exe)。程序未签名。请在下载目录打开 PowerShell，运行下方命令并核对结果。若不一致，请勿运行。
+3. 校验通过后双击 **CodexSwitch.exe**，无需安装。
 
 ~~~powershell
-Set-Location Preview
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /win32manifest:app.manifest /win32icon:..\Switch.ico /out:CodexSwitch.Preview.exe /r:System.Web.Extensions.dll /r:System.Security.dll /r:Microsoft.CSharp.dll Switcher.cs Budget.cs Display.cs
+(Get-FileHash .\CodexSwitch.exe -Algorithm SHA256).Hash
 ~~~
 
-4. 编译成功后，双击 `Preview` 目录中的 **CodexSwitch.Preview.exe**。这是本地编译的未签名程序，无需安装。若找不到编译器，请检查 Windows 的 .NET Framework 组件和上方路径。
+SHA-256
+
+`99A065D11F4363B92389B69C9CB5AB5E8F3BD356D0D3190A29262CFB92964018`
 
 ## 首次切换
 
@@ -81,3 +82,14 @@ Set-Location Preview
 - 活动登录文件位于 `CODEX_HOME` 下，默认是 `%USERPROFILE%\.codex\auth.json`。API 模式下该文件包含明文密钥。请勿上传、同步或发给他人。
 - `%LOCALAPPDATA%\CodexModeSwitch` 中的 `chat.bin`、`key.bin` 使用 Windows 当前用户的数据保护机制加密。`budget.json` 包含预算及日志路径等信息，未加密。删除 EXE 不会清除这些文件。
 - 反馈问题时仅提供已脱敏的错误提示、版本和复现步骤。不要附带登录文件、密钥、预算文件或完整会话日志。
+
+## 从源码构建（可选）
+
+解压源代码，在包含 `README.md` 和 `Switch.ico` 的目录打开 PowerShell。构建无需密钥或第三方依赖。
+
+~~~powershell
+Set-Location Preview
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /win32manifest:app.manifest /win32icon:..\Switch.ico /out:CodexSwitch.Preview.exe /r:System.Web.Extensions.dll /r:System.Security.dll /r:Microsoft.CSharp.dll Switcher.cs Budget.cs Display.cs
+~~~
+
+生成文件为 `Preview\CodexSwitch.Preview.exe`。发行附件已改名为 `CodexSwitch.exe`。上述校验值只适用于发布的附件。
